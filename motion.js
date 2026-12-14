@@ -65,8 +65,8 @@
     // headlines: word by word
     document.querySelectorAll('h2:not(.visually-hidden)').forEach((h) => {
       if (h.closest('.seven')) return;
-      gsap.fromTo(h.querySelectorAll('.w > span'), { yPercent: 115 },
-        { yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: 0.07, scrollTrigger: st(h, 'top 88%') });
+      gsap.fromTo(h.querySelectorAll('.w > span'), { yPercent: 115, y: 0 },
+        { yPercent: 0, y: 0, duration: 1.1, ease: 'power4.out', stagger: 0.07, scrollTrigger: st(h, 'top 88%') });
     });
 
     // the two sides: photographs open like curtains, one after another
@@ -87,9 +87,9 @@
         .fromTo(frame, { clipPath: 'inset(100% 0% 0% 0% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.3, ease: 'expo.out' })
         .fromTo(frame.querySelector('img'), { scale: 1.35 }, { scale: 1, duration: 1.5, ease: 'expo.out' }, 0)
         .fromTo(s.querySelectorAll('h3, p'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 }, 0.35);
-      if (!lite && i < all.length - 1) {
+      if (i < all.length - 1) {
         // sticky stack: the card underneath shrinks back as the next one lands on it
-        gsap.to(s, { scale: 0.92, opacity: 0.55, ease: 'none', transformOrigin: '50% 0%',
+        gsap.to(s, { scale: 0.94, ease: 'none', transformOrigin: '50% 0%',
           scrollTrigger: { trigger: all[i + 1], start: 'top bottom', end: 'top 25%', scrub: true } });
       }
     });
@@ -115,10 +115,10 @@
       scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top top', scrub: true } });
     gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: sec, start: 'top top', end: '+=120%', pin: true, scrub: 0.8, anticipatePin: 1 },
+      scrollTrigger: { trigger: sec, start: 'top top', end: lite ? '+=85%' : '+=120%', pin: true, scrub: 0.8, anticipatePin: 1 },
     })
       .fromTo('.seven__num', { opacity: 0, scale: 0.3, rotation: -16 }, { opacity: 1, scale: 1, rotation: 0, duration: 1.2, ease: 'power2.out' })
-      .fromTo('.seven h2 .w > span', { yPercent: 115 }, { yPercent: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' }, 0.7)
+      .fromTo('.seven h2 .w > span', { yPercent: 115, y: 0 }, { yPercent: 0, y: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' }, 0.7)
       .fromTo('.seven p', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7 }, '>-0.3')
       .to('.seven__num', { scale: 1.1, rotation: 3, duration: 1 }, '>');
 

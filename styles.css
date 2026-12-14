@@ -295,14 +295,16 @@ a { color: var(--color-ink); }
   .stop .frame { aspect-ratio: 4 / 3; }
   .stop h3 { font-size: var(--text-xl); }
   .stop p { font-size: var(--text-md); }
-  .seven .seven__num { font-size: 11rem; text-align: left; }
-  .seven .container { gap: var(--space-md); }
-  .seven p { font-size: var(--text-md); margin-top: var(--space-sm); }
+  .seven .seven__num { font-size: min(92vw, 24rem); text-align: center; justify-self: center; }
+  .seven .container { gap: var(--space-sm); text-align: center; justify-items: center; }
+  .seven h2 { max-width: 12ch; }
+  .seven p { font-size: var(--text-md); margin: var(--space-sm) auto 0; }
   /* desserts: swipe rail */
   .sweet { padding-top: var(--space-xl) !important; padding-bottom: var(--section-gap-s); }
   .sweet .container { display: flex; gap: var(--space-xl); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: var(--space-md) var(--gutter) var(--space-lg); scrollbar-width: none; }
   .sweet .container::-webkit-scrollbar { display: none; }
-  .sweet figure { flex: 0 0 70%; scroll-snap-align: center; gap: var(--space-md); }
+  .sweet .container { scroll-padding-inline: calc(var(--gutter) + 14px); padding-inline: calc(var(--gutter) + 14px); }
+  .sweet figure { flex: 0 0 68%; scroll-snap-align: start; gap: var(--space-md); }
   .sweet .frame { width: 100%; }
   .sweet figcaption { font-size: var(--text-lg); }
   .order { padding-block: 0 var(--section-gap-s); }
@@ -363,13 +365,19 @@ a { color: var(--color-ink); }
 .js-motion .w > span { display: inline-block; transform: translateY(115%); }
 .js-motion .stop .frame { animation: none; }
 .js-motion .order .frame img { transform: scale(1.25); }
-@media (min-width: 60.01rem) {
-  .js-motion .stops { display: block; }
-  .js-motion .stop + .stop { margin-top: var(--space-2xl); }
-  .js-motion .stop { position: sticky; top: calc(var(--space-3xl) + var(--space-sm)); padding: var(--space-md); border-radius: var(--radius-big); background: var(--color-paper); transform-origin: 50% 0%; }
-  .js-motion .stop:nth-child(2) { top: calc(var(--space-3xl) + var(--space-sm) * 2); }
-  .js-motion .stop:nth-child(3) { top: calc(var(--space-3xl) + var(--space-sm) * 3); }
-  .js-motion .stop:nth-child(4) { top: calc(var(--space-3xl) + var(--space-sm) * 4); }
+.js-motion .stops { display: block; }
+.js-motion .stop + .stop { margin-top: var(--space-2xl); }
+.js-motion .stop { position: sticky; top: calc(var(--space-3xl) + var(--space-sm)); padding: var(--space-md); border-radius: var(--radius-big); background: var(--color-paper); transform-origin: 50% 0%; }
+.js-motion .stop:nth-child(2) { top: calc(var(--space-3xl) + var(--space-sm) * 2); }
+.js-motion .stop:nth-child(3) { top: calc(var(--space-3xl) + var(--space-sm) * 3); }
+.js-motion .stop:nth-child(4) { top: calc(var(--space-3xl) + var(--space-sm) * 4); }
+/* phones: the same stacking cards, tucked under the floating bar */
+@media (max-width: 60rem) {
+  .js-motion .stop + .stop { margin-top: var(--space-lg); }
+  .js-motion .stop { top: 84px; padding: var(--space-sm); box-shadow: 0 -14px 28px oklch(0% 0 0 / 0.10); }
+  .js-motion .stop:nth-child(2) { top: 96px; }
+  .js-motion .stop:nth-child(3) { top: 108px; }
+  .js-motion .stop:nth-child(4) { top: 120px; }
 }
 .js-motion .seven { min-height: 100dvh; display: grid; align-content: center; }
 @media (max-width: 40rem) { .js-motion .seven { padding-bottom: calc(var(--section-gap-s) + 76px); } }
